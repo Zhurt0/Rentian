@@ -5,7 +5,7 @@
 **最近更新：2026-12-07**
 状态说明：🟢 现在就能申请 · 🟡 有已知截止日期或即将开放 · 🔵 观察中（暂未开放，或需要再核实） · ⚪ 远期（需要先拿到 PhD）
 
-可直接粘贴的申请文案在 [`pitch.md`](pitch.md)。可交互看板（Apply / Not apply / Submitted）：[`board.html`](board.html)。
+可直接粘贴的申请文案在 [`pitch.md`](pitch.md)。
 
 ---
 
@@ -68,4 +68,4 @@
 
 ## 更新日志
 - 2026-12-07：首次扫描，收录 24 项。
-- 2026-12-07：补上漏掉的 Kimi for Science 和 ChatGPT for Academic Researchers，共 26 项。新增可交互看板 [`board.html`](board.html)。
+- 2026-12-07：补上漏掉的 Kimi for Science 和 ChatGPT for Academic Researchers，共 26 项。
