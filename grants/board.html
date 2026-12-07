@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grants · Apply / Not apply</title>
+<style>
+  :root{
+    --bg:#f3f5f7; --card:#fff; --ink:#14181f; --muted:#5b6573; --line:#dfe3e8;
+    --blue:#1f5f8b; --blue-ink:#fff; --green:#1d7a4f; --green-bg:#e3f4ea;
+    --red:#a23b3b; --red-bg:#fbeaea; --amber:#8a5a00; --amber-bg:#fdf3dc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",Roboto,"PingFang SC","Noto Sans SC",sans-serif}
+  main{max-width:960px;margin:0 auto;padding:48px 24px 80px}
+  h1{font-size:40px;line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:18px;margin:0 0 28px}
+  .tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+  .tab{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;
+       padding:10px 20px;font:inherit;font-weight:600;cursor:pointer}
+  .tab span{color:var(--muted);font-weight:500;margin-left:6px}
+  .tab.on{background:var(--blue);border-color:var(--blue);color:var(--blue-ink)}
+  .tab.on span{color:#cfe0ec}
+  .group{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:30px 0 12px}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:22px 24px;margin-bottom:16px;
+        display:grid;grid-template-columns:1fr auto;gap:12px 24px}
+  .card.s-apply{border-color:var(--green)}
+  .card.s-submitted{border-color:var(--blue)}
+  .card.s-skip{opacity:.62}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+  .tag{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);
+       border-radius:6px;padding:3px 9px;color:var(--muted)}
+  .tag.ai{border-color:var(--blue);color:var(--blue)}
+  .tag.st-apply{background:var(--green-bg);border-color:transparent;color:var(--green)}
+  .tag.st-submitted{background:#e2edf5;border-color:transparent;color:var(--blue)}
+  .tag.st-skip{background:var(--red-bg);border-color:transparent;color:var(--red)}
+  .tag.warn{background:var(--amber-bg);border-color:transparent;color:var(--amber)}
+  h2{font-size:21px;margin:0 0 10px;line-height:1.3}
+  h2 a{color:inherit;text-decoration:none;border-bottom:1.5px solid var(--line)}
+  h2 a:hover{border-color:var(--blue)}
+  .dl{font-weight:700;margin:4px 0 10px}
+  .meta{color:var(--muted);margin:0 0 8px}
+  .how{margin:8px 0 0;padding:10px 14px;background:#f7f9fb;border-radius:10px;font-size:15px}
+  .how b{color:var(--ink)}
+  .btns{display:flex;flex-direction:column;gap:8px;min-width:140px}
+  .btn{font:inherit;font-weight:600;padding:10px 16px;border-radius:10px;border:1.5px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+  .btn:hover{border-color:#b9c1cb}
+  .btn.apply.on{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+  .btn.skip.on{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+  .btn.submitted.on{background:var(--blue);border-color:var(--blue);color:#fff}
+  .empty{color:var(--muted);padding:40px 0;text-align:center}
+  footer{color:var(--muted);font-size:14px;margin-top:40px}
+  @media (max-width:680px){
+    .card{grid-template-columns:1fr}
+    .btns{flex-direction:row}
+    .btn{flex:1;padding:10px 8px}
+    h1{font-size:30px}
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Grants: Apply / Not apply</h1>
+  <p class="sub">Grants, AI credits and fellowships a CBS economics PhD can apply for, ordered by deadline. Your choices are saved in this browser.</p>
+  <div class="tabs" id="tabs"></div>
+  <div id="list"></div>
+  <footer>Last scan: 7 Dec 2026 · Deadlines are from web searches; items tagged “verify” are not yet confirmed on the funder's own site.</footer>
+</main>
+
+<script>
+// sort: date "YYYY-MM-DD" | "rolling" | "watch" | "future"
+const GRANTS = [
+  // ---- URGENT
+  {id:"kimi-science", name:"Kimi for Science (Moonshot AI)", url:"https://www.kimi.ai/news/kimi-for-science-program",
+   tags:["AI credits","urgent"], ai:true, due:"2026-12-08", deadline:"8 Dec 2026 · first cohort (later cohorts planned)",
+   meta:"Up to $20,000 Kimi API credits (~7B tokens) · PhD students eligible · worldwide",
+   desc:"Officially covers natural sciences, engineering and interdisciplinary work, so frame your project as computational social science and LLM measurement. Send only public text (job ads, patents) to the API, never Danish register data. Resubmission is allowed and only the latest one counts.",
+   how:"Log in with a Kimi account and click “Apply now” on the page. Describe your background, task, data sources, current workflow, how you will use Kimi and how you will evaluate results (pitch A covers most of it). Token estimate is optional."},
+  {id:"chatgpt-academic", name:"OpenAI ChatGPT for Academic Researchers", url:"https://openai.com/index/chatgpt-for-academic-researchers",
+   tags:["AI credits"], ai:true, due:"rolling", deadline:"Waitlist (first wave chosen by lottery, Aug 2026)",
+   meta:"Free frontier-model access in ChatGPT, ChatGPT Work and Codex · you can invite 4 colleagues",
+   desc:"Only for researchers at selected research-intensive institutions; check whether CBS is on the list.",
+   how:"Verify your CBS affiliation on the page and join the waitlist with a short note on your research and planned AI use."},
+  // ---- Rolling: AI credits & compute
+  {id:"openai-rap", name:"OpenAI Researcher Access Program", url:"https://openai.com/form/researcher-access-program",
+   tags:["AI credits"], ai:true, due:"rolling", deadline:"Rolling",
+   meta:"Up to $1,000 API credits · valid 12 months · any public model",
+   desc:"Open to researchers with an academic affiliation. Reviews can be slow.",
+   how:"Apply with your CBS email. Paste pitch A from <code>grants/pitch.md</code>. If you change institution, you must reapply."},
+  {id:"gemini-academic", name:"Gemini Academic Program", url:"https://ai.google.dev/gemini-api/docs/gemini-for-research",
+   tags:["AI credits"], ai:true, due:"rolling", deadline:"Rolling · reviewed monthly",
+   meta:"Gemini API credits + higher rate limits",
+   desc:"Explicitly open to PhD students at academic institutions in supported countries.",
+   how:"Use the application link on the Gemini for Research page. Apply with your CBS affiliation and pitch A."},
+  {id:"gcp-credits", name:"Google Cloud Research Credits", url:"https://edu.google.com/programs/credits/research/",
+   tags:["AI credits","Compute"], ai:true, due:"rolling", deadline:"Rolling · once per year",
+   meta:"Up to $1,000 for PhD students · valid 12 months",
+   desc:"Usable for Vertex AI, compute and storage. Applicants must be PhD candidates who have finished coursework.",
+   how:"Apply online with a short proposal. Questions: gcpresearchcredits@google.com"},
+  {id:"aws-credits", name:"AWS Cloud Credit for Research", url:"https://aws.amazon.com/research-credits/",
+   tags:["AI credits","Compute"], ai:true, due:"rolling", deadline:"Rolling · 90–120 day review",
+   meta:"AWS promotional credits (covers Bedrock, including Claude)",
+   desc:"Open to PhD students at accredited institutions. The review is slow, so submit early.",
+   how:"Apply online. Questions: aws-research-credit@amazon.com"},
+  {id:"ucloud-sandbox", name:"UCloud project resources (via CBS front office)", url:"https://www.deic.dk",
+   tags:["Compute","Denmark"], ai:true, due:"rolling", deadline:"Rolling (small allocations)",
+   meta:"CPU/GPU hours on DeiC Interactive HPC",
+   desc:"You already fine-tune Llama on UCloud. Small project allocations can be requested at any time.",
+   how:"Create a project application inside UCloud, or email the CBS DeiC front office."},
+  // ---- Rolling: Danish travel
+  {id:"augustinus", name:"Augustinus Fonden: Studierejse og ph.d.-ophold", url:"https://augustinusfonden.dk",
+   tags:["Travel","Denmark"], due:"rolling", deadline:"Rolling · apply before departure",
+   meta:"Research stays abroad · amount depends on budget",
+   desc:"PhD students are paid only after the stay, once your report is approved. Include your salary in the budget.",
+   how:"Submit online before your next research stay (Paris, Oxford, …). Use motivation B from pitch.md."},
+  {id:"demant", name:"William Demant Fonden: travel & conference grants", url:"https://www.williamdemantfonden.dk",
+   tags:["Travel","Denmark"], due:"rolling", deadline:"Rolling",
+   meta:"Conferences abroad where you present",
+   desc:"You must give a talk or present a poster. Requires a bachelor's degree and a grade average of at least 7.",
+   how:"Apply via the foundation's portal once your paper is accepted at EEA, SOLE, EAYE, etc."},
+  {id:"oticon", name:"Oticon Fonden: conference travel", url:"https://www.williamdemantfonden.dk",
+   tags:["Travel","Denmark","verify"], due:"rolling", deadline:"Rolling (verify)",
+   meta:"Small grants for presenting abroad",
+   desc:"oticonfonden.dk now redirects to the William Demant Fonden, so this is probably the same scheme as the card above.",
+   how:"Apply through William Demant Fonden; check whether a separate Oticon line still exists."},
+  {id:"hojgaard", name:"Knud Højgaards Fond: stays abroad", url:"https://www.khf.dk",
+   tags:["Travel","Denmark","verify"], due:"rolling", deadline:"Rolling · before the stay starts",
+   meta:"Stays abroad longer than 3 months",
+   desc:"Sources conflict on whether PhD students are eligible.",
+   how:"Email the foundation to confirm PhD eligibility before you apply."},
+  {id:"monsted", name:"Otto Mønsteds Fond: PhD conference/stay support", url:"https://ottomoensted.dk",
+   tags:["Travel","Denmark","verify"], due:"rolling", deadline:"Several deadlines per year (verify)",
+   meta:"Its study-abroad grant is for BSc/MSc students only. PhD support is listed by AU.",
+   desc:"Check which PhD instruments it currently offers.",
+   how:"Look up the PhD/researcher categories on the foundation's site."},
+  // ---- Dated
+  {id:"stripe", name:"Stripe Economics of AI Fellowship", url:"https://stripe.events/fellowship",
+   tags:["AI economics","PhD-focused"], ai:true, due:"2027-04-15", deadline:"~15 Apr 2027 (inferred from 2025 cycle)",
+   meta:"At least $10,000 · graduate students & early-career researchers",
+   desc:"Strong fit. The first cohort closed 15 Apr 2025. A 2027 call is expected but not yet announced.",
+   how:"Prepare the one-page proposal (outline C in pitch.md). Watch the page from February."},
+  {id:"jorck", name:"Reinholdt W. Jorck og Hustrus Fond", url:"https://www.jorcksfond.dk",
+   tags:["Travel","Denmark"], due:"2027-09-15", deadline:"Window 1 Aug – 15 Sep 2027",
+   meta:"Up to DKK 50,000 · stays abroad ≥ 3 months · PhDs eligible",
+   desc:"Decisions in mid-December. Good for a long visit in 2028.",
+   how:"Apply via the online portal during the window."},
+  {id:"deic-national", name:"DeiC National HPC call (H2-2027)", url:"https://www.deic.dk",
+   tags:["Compute","Denmark","verify"], ai:true, due:"2027-03-01", deadline:"~Spring 2027 (verify; H1-2027 closed 1 Sep 2026)",
+   meta:"Large CPU/GPU allocations, including on LUMI",
+   desc:"The national call runs twice a year and is open to researchers and PhD students at Danish universities.",
+   how:"Apply on the DeiC website when the call opens."},
+  {id:"eea-travel", name:"EEA PhD Travel Grant", url:"https://eea-esem-congresses.org/eea-travel-grants",
+   tags:["Travel","Europe"], due:"2027-06-01", deadline:"With EEA 2027 congress",
+   meta:"€400 · 30 grants for PhD presenters",
+   desc:"Low fit: it requires a letter from your Head of Department saying there are no departmental funds.",
+   how:"Email congress@eeassoc.org with “PhD Travel Grant” in the subject line."},
+  // ---- Watch
+  {id:"anthropic-ef", name:"Anthropic Economic Futures Research Awards", url:"https://www.anthropic.com/economic-futures/program",
+   tags:["AI economics","AI credits"], ai:true, due:"watch", deadline:"Not accepting applications now",
+   meta:"$10k–$50k + API credits · empirical research on AI & labor",
+   desc:"Very high fit. The separate $200M Research Fund accepts institutional applications only (minimum $1M).",
+   how:"Watch the program page and apply when it reopens."},
+  {id:"anthropic-ais", name:"Anthropic AI for Science (Claude API credits)", url:"https://support.claude.com/en/articles/11199177-anthropic-s-ai-for-science-program",
+   tags:["AI credits"], ai:true, due:"watch", deadline:"Status unclear",
+   meta:"Reported up to $50k per project",
+   desc:"Focused on life sciences. Medium fit if framed as LLM-based measurement.",
+   how:"Check the help article for the current application form."},
+  {id:"uchicago", name:"UChicago AI in the Workplace Fellowship", url:"https://econincubator.uchicago.edu/events/ai-in-the-workplace-fellowships-spring-2027/",
+   tags:["AI economics","PhD-focused"], ai:true, due:"watch", deadline:"Spring 2027 round closed 30 Oct 2026",
+   meta:"Up to $25,000 + travel & accommodation",
+   desc:"Very high fit; you attended their May 2026 conference. Wait for the next round.",
+   how:"Application: 1–2 page statement + CV via Google Form."},
+  {id:"gefion", name:"Gefion / DCAI AI supercomputer", url:"https://dcai.dk",
+   tags:["Compute","Denmark"], ai:true, due:"watch", deadline:"No open call",
+   meta:"GPU time · DKK 500M added Nov 2026 to expand researcher access",
+   desc:"Suits large-model or sensitive-data projects.",
+   how:"Watch dcai.dk and ask the Pioneer Centre for AI about existing allocations."},
+  {id:"eurohpc", name:"EuroHPC AI Factories (AI for Science access)", url:"https://eurohpc-ju.europa.eu/ai-factories/ai-factories-access-calls_en",
+   tags:["Compute","Europe","verify"], ai:true, due:"watch", deadline:"Playground/Fast Lane rolling (industry); academic route unclear",
+   meta:"From Playground access to >50,000 GPU hours",
+   desc:"Academic users are directed to the “AI for Science” access mode.",
+   how:"Check the access-calls page for the academic call."},
+  {id:"ddsa", name:"DDSA / DARA Visit Grant", url:"https://ddsa.dk",
+   tags:["Travel","Denmark","verify"], due:"watch", deadline:"2027 round likely closed 1 Sep 2026",
+   meta:"Up to DKK 15,000",
+   desc:"DDSA is transitioning to DARA, and it is unclear whether the visit grant continues.",
+   how:"Watch DARA announcements."},
+  {id:"norden", name:"Nordic Council: Implementing AI in Nordic workplaces", url:"https://www.norden.org/en/funding-opportunities/call-applications-implementing-ai-nordic-workplaces",
+   tags:["AI economics","Europe"], ai:true, due:"watch", deadline:"Closed 25 Sep 2026",
+   meta:"DKK 5M total · AI, job quality & wellbeing",
+   desc:"Perfect topic fit, but an institution must apply.",
+   how:"Watch for a repeat call and partner with your supervisor."},
+  // ---- Future (needs PhD)
+  {id:"carlsberg-if", name:"Carlsberg Internationalisation Fellowship", url:"https://www.carlsbergfondet.dk/en/applicant/internationalisation-fellowships/",
+   tags:["Postdoc","Denmark"], due:"future", deadline:"Annual · this round 1 Apr 2027 · target 2029",
+   meta:"Full salary + DKK 8,000/month · 2–3 years",
+   desc:"Requires a Danish PhD obtained within the last 3 years. Fits after your 2028–29 KU postdoc.",
+   how:"Plan a host abroad by 2028."},
+  {id:"dff-ipd", name:"DFF International Postdoctoral Grant", url:"https://dff.dk/en/apply-for-funding/see-what-you-can-apply-for/current-funding-opportunities/instruments/2026/november/dff-international-postdoctoral-grant-e26/",
+   tags:["Postdoc","Denmark"], due:"future", deadline:"Annual · ~November · target Nov 2028",
+   meta:"~DKK 1.55M · 2 years · ≥12 months abroad",
+   desc:"Requires a Danish PhD.",
+   how:"Draft in summer 2028."},
+  {id:"msca-pf", name:"MSCA Postdoctoral Fellowships", url:"https://marie-sklodowska-curie-actions.ec.europa.eu/actions/postdoctoral-fellowships",
+   tags:["Postdoc","Europe"], due:"future", deadline:"Annual · ~September · target Sep 2028",
+   meta:"~2 years · EU host",
+   desc:"You must hold the PhD by the deadline.",
+   how:"Line up a host and supervisor in spring 2028."},
+];
+
+const STATES = {apply:"Apply", skip:"Not apply", submitted:"Submitted"};
+const KEY = "rentian-grants-v1";
+let choices = JSON.parse(localStorage.getItem(KEY) || "{}");
+let filter = "todo";
+
+const GROUP = {rolling:"Rolling — apply anytime", dated:"Upcoming deadlines", watch:"Watching — not open yet", future:"Future — after the PhD"};
+function bucket(g){ return /^\d{4}/.test(g.due) ? "dated" : g.due; }
+const ORDER = ["dated","rolling","watch","future"];
+
+function save(){ localStorage.setItem(KEY, JSON.stringify(choices)); }
+function fmtDue(g){ return g.deadline; }
+
+function renderTabs(){
+  const n = s => GRANTS.filter(g => s==="all" ? true : s==="todo" ? !choices[g.id] : choices[g.id]===s).length;
+  const tabs = [["todo","To decide"],["apply","Apply"],["submitted","Submitted"],["skip","Not apply"],["all","All"]];
+  document.getElementById("tabs").innerHTML = tabs.map(([k,l]) =>
+    `<button class="tab ${filter===k?"on":""}" data-f="${k}">${l}<span>${n(k)}</span></button>`).join("");
+}
+
+function card(g){
+  const st = choices[g.id];
+  const tags = g.tags.map(t => `<span class="tag ${t==="verify"||t==="urgent"?"warn":(["AI credits","AI economics","Compute"].includes(t)?"ai":"")}">${t}</span>`).join("")
+    + (st ? `<span class="tag st-${st}">${STATES[st]}</span>` : "");
+  const btn = (k) => `<button class="btn ${k} ${st===k?"on":""}" data-id="${g.id}" data-s="${k}">${STATES[k]}</button>`;
+  return `<article class="card ${st?"s-"+st:""}">
+    <div>
+      <div class="tags">${tags}</div>
+      <h2><a href="${g.url}" target="_blank" rel="noopener">${g.name}</a></h2>
+      <div class="dl">Deadline: ${fmtDue(g)}</div>
+      <p class="meta">${g.meta}</p>
+      <p class="meta">${g.desc}</p>
+      <div class="how"><b>How to apply:</b> ${g.how}</div>
+    </div>
+    <div class="btns">${btn("apply")}${btn("skip")}${btn("submitted")}</div>
+  </article>`;
+}
+
+function render(){
+  renderTabs();
+  const shown = GRANTS.filter(g => filter==="all" ? true : filter==="todo" ? !choices[g.id] : choices[g.id]===filter);
+  const out = [];
+  for (const b of ORDER){
+    const items = shown.filter(g => bucket(g)===b);
+    if (b==="dated") items.sort((a,c)=>a.due.localeCompare(c.due));
+    if (items.length) out.push(`<div class="group">${GROUP[b]}</div>` + items.map(card).join(""));
+  }
+  document.getElementById("list").innerHTML = out.join("") || `<div class="empty">Nothing here.</div>`;
+}
+
+document.addEventListener("click", e => {
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.f){ filter = t.dataset.f; render(); return; }
+  if (t.dataset.id){
+    const {id, s} = t.dataset;
+    choices[id] = choices[id]===s ? undefined : s;
+    if (!choices[id]) delete choices[id];
+    save(); render();
+  }
+});
+render();
+</script>
+</body>
+</html>

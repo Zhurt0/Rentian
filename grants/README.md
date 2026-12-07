@@ -5,7 +5,7 @@
 **最近更新：2026-12-07**
 状态说明：🟢 现在就能申请 · 🟡 有已知截止日期或即将开放 · 🔵 观察中（暂未开放，或需要再核实） · ⚪ 远期（需要先拿到 PhD）
 
-可直接粘贴的申请文案在 [`pitch.md`](pitch.md)。
+可直接粘贴的申请文案在 [`pitch.md`](pitch.md)。可交互看板（Apply / Not apply / Submitted）：[`board.html`](board.html)。
 
 ---
 
@@ -13,6 +13,8 @@
 
 | | 项目 | 额度 | 截止 | 适合度 | 怎么申请 |
 |---|---|---|---|---|---|
+| 🟡 | **Kimi for Science（Moonshot AI）** ⚠️ **2026-12-08 截止** | 最多 $20,000 API 额度（约 70 亿 token） | 第一轮 **12 月 8 日**，之后还有批次 | 中高：官方写的是自然科学、工程和交叉学科，**按计算社会科学和 LLM 测量来写** | 登录 Kimi 账号，在 https://www.kimi.ai/news/kimi-for-science-program 点 Apply now。需填背景、任务、数据来源、现有流程、怎么用 Kimi、怎么评估。**只能把公开文本（招聘广告、专利）发给 API，丹麦注册数据绝对不能发。** |
+| 🔵 | **OpenAI ChatGPT for Academic Researchers** | ChatGPT、Codex 前沿模型免费用，可邀请 4 位同事 | 候补名单（首批 2026 年 8 月抽签） | 中：只限部分研究型院校 | https://openai.com/index/chatgpt-for-academic-researchers ，验证 CBS 身份后加入候补。 |
 | 🟢 | **OpenAI Researcher Access Program** | 最多 $1,000 API 额度，有效期 12 个月 | 滚动受理（审核可能较慢） | 高：PhD 有学术机构身份即可 | 用 CBS 邮箱填 https://openai.com/form/researcher-access-program 。项目描述用 `pitch.md` 的 A 段。换单位需重新申请。 |
 | 🟢 | **Gemini Academic Program**（Gemini API 额度和更高调用上限） | 酌情决定 | 每月审核 | 高：明确写了 PhD 学生可申请 | 在 https://ai.google.dev/gemini-api/docs/gemini-for-research 页面找申请链接，用 CBS 身份填。 |
 | 🟢 | **Google Cloud Research Credits** | PhD 每年最多 $1,000 | 滚动受理 | 中高：要求已是 PhD candidate，并完成课程 | https://edu.google.com/programs/credits/research/ 。可用于 Vertex AI、算力和存储。问题发邮件至 gcpresearchcredits@google.com |
@@ -56,6 +58,7 @@
 ---
 
 ## 本周行动清单
+0. [ ] ⚠️ **今天就交 Kimi for Science（12 月 8 日截止）**
 1. [ ] 申请 OpenAI Researcher Access（约 20 分钟，用 `pitch.md` A 段）
 2. [ ] 申请 Gemini Academic Program（约 15 分钟）
 3. [ ] 申请 Google Cloud Research Credits（约 30 分钟）
@@ -65,3 +68,4 @@
 
 ## 更新日志
 - 2026-12-07：首次扫描，收录 24 项。
+- 2026-12-07：补上漏掉的 Kimi for Science 和 ChatGPT for Academic Researchers，共 26 项。新增可交互看板 [`board.html`](board.html)。
