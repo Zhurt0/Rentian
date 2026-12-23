@@ -2,7 +2,7 @@
 
 由定时任务维护。对象：Rentian Zhu，CBS 经济学 PhD（2024–2028），研究 AI × 劳动 × 福祉，用丹麦注册数据和 LLM 做测量。2026 年 10 月起任 Pioneer Centre for AI 附属研究员。
 
-**最近更新：2026-12-15**
+**最近更新：2026-12-23**
 状态说明：🟢 现在就能申请 · 🟡 有已知截止日期或即将开放 · 🔵 观察中（暂未开放，或需要再核实） · ⚪ 远期（需要先拿到 PhD）
 
 可直接粘贴的申请文案在 [`pitch.md`](pitch.md)。
@@ -14,7 +14,7 @@
 | | 项目 | 额度 | 截止 | 适合度 | 怎么申请 |
 |---|---|---|---|---|---|
 | 🔵 | **Kimi for Science（Moonshot AI）** | 最多 $20,000 API 额度（约 70 亿 token） | 首批 12 月 8 日已截止。官方说 "More cohorts will open soon"，下一批还没公布日期 | 中高：官方写的是自然科学、工程和交叉学科，**按计算社会科学和 LLM 测量来写** | 下一批开放时，登录 Kimi 账号，在 https://www.kimi.ai/news/kimi-for-science-program 点 Apply now。**只能把公开文本（招聘广告、专利）发给 API，丹麦注册数据绝对不能发。** |
-| 🔵 | **OpenAI ChatGPT for Academic Researchers** | ChatGPT、Codex 前沿模型免费用，可邀请 4 位同事 | 候补名单（首批 2026 年 8 月抽签） | 中：只限部分研究型院校 | https://openai.com/index/chatgpt-for-academic-researchers ，验证 CBS 身份后加入候补。 |
+| 🔵 | **OpenAI ChatGPT for Academic Researchers** | ChatGPT 免费用，可邀请合作者 | 官方说 2026-11-23 起重新开放申请，截止日期未写 | **低（12-23 更正）**：帮助页写明申请人须是教职或 postdoc，且列出的领域没有经济学。PhD 学生只能作为合作者被邀请，不能自己申请。 | 可以请符合条件的合作者申请后邀请你。https://help.openai.com/en/articles/20001406-chatgpt-for-academic-researchers |
 | 🟢 | **OpenAI Researcher Access Program** | 最多 $1,000 API 额度，有效期 12 个月 | 滚动受理（审核可能较慢） | 高：PhD 有学术机构身份即可 | 用 CBS 邮箱填 https://openai.com/form/researcher-access-program 。项目描述用 `pitch.md` 的 A 段。换单位需重新申请。 |
 | 🟢 | **Gemini Academic Program**（Gemini API 额度和更高调用上限） | 酌情决定 | 每月审核 | 高：明确写了 PhD 学生可申请 | 在 https://ai.google.dev/gemini-api/docs/gemini-for-research 页面找申请链接，用 CBS 身份填。 |
 | 🟢 | **Google Cloud Research Credits** | PhD 每年最多 $1,000 | 滚动受理 | 中高：要求已是 PhD candidate，并完成课程 | https://edu.google.com/programs/credits/research/ 。可用于 Vertex AI、算力和存储。问题发邮件至 gcpresearchcredits@google.com |
@@ -37,6 +37,7 @@
 | 🔵 | **Knud Højgaards Fond** | 视预算而定 | 滚动受理，出发前申请 | 出访需 **超过 3 个月**。是否收 PhD 有矛盾信息，申请前请发邮件确认。 |
 | 🔵 | **Otto Mønsteds Fond** | — | 每年多个截止日期 | 留学资助只面向本硕。PhD 会议和出访资助据 AU 页面存在，需要核实。 |
 | 🟡 | **Reinholdt W. Jorck og Hustrus Fond** | 最多 DKK 50,000 | **2027-08-01 至 09-15** 开放，12 月中出结果 | PhD 可申请，出访需 ≥3 个月。适合 2028 年的长期访问。 |
+| 🟡 | **Viet-Jacobsen Fonden**：海外学习和 PhD 期间的短期出访 🆕 | 未公布，按预算申请 | **2027-01-01 至 03-31**（官网另一页写 4 月 1 日，按 3 月 31 日准备） | **适合度中**：官网说主要资助至少一年的完整海外学位，PhD 期间较短的研究访问 "某些情况下" 可以资助。优先高排名院校和家境不宽裕的申请人。年龄：官网写 18–30 岁，Legatbogen 写 PhD 18–36 岁，**先发邮件确认**（ansoegning@viet-jacobsenfonden.com）。页面没有提国籍要求。https://www.viet-jacobsenfonden.com/ansoeg/ |
 | 🔵 | **DDSA Visit Grant** | 最多 DKK 15,000 | 2027 年一轮可能已于 2026-09-01 截止。DDSA 正在过渡到 DARA | 关注 DARA 是否延续这个项目。 |
 | 🟡 | **EEA PhD Travel Grant** | €400 | 随 EEA 2027 年会公布 | 需要系主任出具 "系里没有经费" 的信，CBS 一般有经费，**适合度低**。 |
 
@@ -48,10 +49,10 @@
 | 🟡 | **Stripe Economics of AI Fellowship** | 至少 $10,000 | 2025 年一期于 4/15 截止，**2027 年一期若照旧，预计 4 月中**（推断） | **非常适合**：面向研究生，主题是 AI 经济学。关注 https://stripe.events/fellowship ，预计 2027 年 2–3 月开放，到时提醒。 |
 | 🔵 | **UChicago AI in the Workplace Fellowship** | 最多 $25,000，含差旅和住宿 | Spring 2027 一期已于 2026-10-30 截止（11-20 出结果） | **非常适合**，你 2026 年 5 月参加过他们的会议。等下一期公告。如果这期申请了，看看结果。 |
 | 🔵 | **OpenAI Economic Research Exchange** | PI 研究经费 $25,000，另加每月 $7,500 RA 补贴，并可在 NDA 下使用 OpenAI 使用数据 | 第一期 2026-07-05 已截止（7-31 出结果） | **非常适合**：主题是 AI 的经济影响。优先考虑有相关发表、有独特数据的研究者，丹麦注册数据是加分项。是否收 PhD 未写明。关注是否开下一期：https://openai.com/index/economic-research-exchange-request-for-proposals |
-| 🟡 | **IHS AI and the Workforce Research Grant**（Institute for Humane Studies）⚠️ **今天 2026-12-15 截止** | 最多 $20,000，特别优秀的项目可以更多 | **12 月 15 日**，2027-01-15 出结果 | 主题**非常吻合**（AI 对就业、生产率、职业变化的影响），但项目名叫 *Faculty* Research Grant，第三方页面说面向教师、不面向在读学生。**适合度：PhD 本人低；如果合作者里有教职人员（例如 Humlum），可以由他们牵头申请。** https://theihs.org/ai-and-the-workforce 。不确定资格就先发邮件问 IHS。另外 IHS 有面向 ABD PhD 的 Graduate Sabbatical Grant（最多 $20,000），可以一并了解。 |
+| 🔵 | **IHS AI and the Workforce Research Grant**（Institute for Humane Studies）（本轮 2026-12-15 已截止） | 最多 $20,000，特别优秀的项目可以更多 | **12 月 15 日**，2027-01-15 出结果 | 主题**非常吻合**（AI 对就业、生产率、职业变化的影响），但项目名叫 *Faculty* Research Grant，第三方页面说面向教师、不面向在读学生。**适合度：PhD 本人低；如果合作者里有教职人员（例如 Humlum），可以由他们牵头申请。** https://theihs.org/ai-and-the-workforce 。不确定资格就先发邮件问 IHS。另外 IHS 有面向 ABD PhD 的 Graduate Sabbatical Grant（最多 $20,000），可以一并了解。 |
 | 🔵 | **Schmidt Sciences AI at Work** | 最多 $200,000 | 2026 年一轮的意向书已于 4 月 10 日截止。**2027 年一轮如果照旧，预计 3–4 月**（推断） | **非常适合**：明确写了接受早期职业经济学者，**包括研究生**。2026 年的重点是 AI 对工人替代与调整的影响 关注 https://www.schmidtsciences.org/ai-at-work/ ，通过 SmApply 提交意向书。同一笔钱还和 MIT Shaping the Future of Work 合作，有一个 "Labor Economics of Frontier AI" 征集，面向做田野实验的早期职业学者：https://shapingwork.mit.edu/news/call-for-proposals-the-labor-economics-of-frontier-ai |
 | 🔵 | **Nordic Council：Implementing AI in Nordic workplaces** | DKK 5M 总额 | 2026-09-25 已截止 | 主题完全吻合（AI 与工作环境、福祉），但需要机构申请。关注是否再开。 |
-| 🟡 | **Cooperative AI PhD Fellowship 2027**（Cooperative AI Foundation）⚠️ **2026-12-20 截止** | 每年会议和算力预算 $7,000，另加 $600 福祉预算和小额设备费；不含学费和生活费 | **12 月 20 日 23:59 AoE**，2027 年 1 月底出结果 | 不限地区和院系，在读 PhD 可申请，不需要学校提名，已有其他资助也可以。**适合度低到中**：要求研究聚焦于 AI 系统之间的多智能体合作问题（技术或治理），"让人类合作开发 AI" 和单个 AI 对齐都不在范围内。AI × 劳动本身不对口，只有做出 "多个 AI agent 在劳动市场或组织里的互动" 这类角度才值得一试。https://www.cooperativeai.com/phd-fellowship/2027 |
+| 🔵 | **Cooperative AI PhD Fellowship 2027**（Cooperative AI Foundation）（本轮 2026-12-20 已截止） | 每年会议和算力预算 $7,000，另加 $600 福祉预算和小额设备费；不含学费和生活费 | **12 月 20 日 23:59 AoE**，2027 年 1 月底出结果 | 不限地区和院系，在读 PhD 可申请，不需要学校提名，已有其他资助也可以。**适合度低到中**：要求研究聚焦于 AI 系统之间的多智能体合作问题（技术或治理），"让人类合作开发 AI" 和单个 AI 对齐都不在范围内。AI × 劳动本身不对口，只有做出 "多个 AI agent 在劳动市场或组织里的互动" 这类角度才值得一试。https://www.cooperativeai.com/phd-fellowship/2027 |
 | ⚪ | Microsoft AI Economy Institute Fellowship | $75,000 | — | 要求已有 PhD，暂不适用。 |
 
 ## D. 远期：毕业后的 postdoc 资助（提前规划）
@@ -66,14 +67,15 @@
 
 ## 本周行动清单
 0. [ ] 🆕 **CAISA Fellowship Spring 2027，1 月 10 日截止**：先问导师和系里能否离岗 1–3 个月、是否同意走报销流程；再选产出形式（建议 CAISA brief：丹麦企业和员工如何采用 AI），下载新模板写 2 页
-0a. [ ] ⚠️ **IHS AI and the Workforce 今天（12 月 15 日）截止**。官方页面标题是 "For Faculty"，没有提 PhD。只有合作者里有教职人员愿意牵头才值得交；否则放弃这一轮。
-0b. [ ] Cooperative AI PhD Fellowship 12 月 20 日 23:59 AoE 截止（还有 5 天）：主题偏多智能体合作，先判断能不能找到对口角度，不对口就跳过
+0a. [x] IHS AI and the Workforce：本轮 12 月 15 日已截止
+0b. [x] Cooperative AI PhD Fellowship：本轮 12 月 20 日已截止
 1. [ ] 申请 OpenAI Researcher Access（约 20 分钟，用 `pitch.md` A 段）
 2. [ ] 申请 Gemini Academic Program（约 15 分钟）
 3. [ ] 申请 Google Cloud Research Credits（约 30 分钟）
 4. [ ] 申请 AWS Cloud Credit for Research（审核最慢，先交）
 4b. [ ] 申请 Nebius Research Grants（12 月 31 日前交可进本月评审）；顺手交 Lambda Research Grant
 5. [ ] 下次出访前申请 Augustinus Fonden；下次海外会议有报告时申请 William Demant Fonden
+5b. [ ] 如果 2027 年有出访计划：1 月起申请 Viet-Jacobsen Fonden（3 月 31 日截止），先发邮件确认年龄上限和短期访问是否可资助
 6. [ ] 问 Pioneer Centre for AI 和 CBS front office：有没有现成的 GPU 或 API 配额
 
 ## 更新日志
@@ -86,3 +88,4 @@
 - 2026-12-11：新增 Cooperative AI PhD Fellowship 2027（12-20 截止，PhD 可申请，但主题是多智能体 AI 合作，适合度低到中），共 30 项。Anthropic Economic Futures 仍写 "not currently accepting applications"；Kimi 下一批仍无日期；Stripe 2027、OpenAI Economic Research Exchange 第二期仍无公告。筛掉的项目：Columbia 政治经济学研究生资助（只限 Columbia 学生）；Heriot-Watt AI 劳动市场 PhD 名额（招新 PhD，只限英国学生）；Novo Nordisk Fonden 牛津 postdoc（2027-01-29 截止，需已有 PhD）。
 - 2026-12-14：没有新增项目，仍为 30 项。IHS 明天 12-15 截止，官方页面没有延期，仍只写 "For Faculty"。Cooperative AI PhD Fellowship 仍是 12-20 截止，没有延期。Anthropic Economic Futures 仍写 "not currently accepting applications"（页面注明获奖者另有 $5,000 Claude API 额度，且明确提到 PhD 学生适合申请）；Kimi 下一批仍无日期；Stripe 2027、OpenAI Economic Research Exchange 第二期、Schmidt Sciences AI at Work 2027 都还没有公告。筛掉的项目：Yale AI Seed Grants 2027（只限 Yale）；Berkeley Haas AI Research Grant（只限 Haas，已截止）；NBER Digital Economics and AI Tutorial（11-03 已截止）；Coefficient Giving 的 AI 风险能力建设和治理征集（主题是灾难性风险，和 AI × 劳动不对口；官方页面拒绝访问，未能核实）；ERC Starting Grant 和 Horizon Europe AI 征集（需已有 PhD 或由机构申请）。EliteForsk 出访奖学金（DKK 200,000，需学校提名）没有找到 2027 年征集，项目可能已在 2025 年后停办，未能确认。
 - 2026-12-15：**新增 3 项，共 33 项。** (1) CAISA Fellowship Spring 2027：2027-01-10 截止，丹麦在读 PhD 明确可申请，报销工资和差旅，产出是政策简报一类的传播成果；(2) Nebius Research Grants：全年开放、按月评审，PhD 可申请；(3) Lambda Research Grant：最多 $5,000 GPU 额度，滚动受理，资格未写明。IHS 今天截止，没有延期，仍只写 "For Faculty"。Cooperative AI PhD Fellowship 仍是 12-20 截止。Anthropic Economic Futures 仍写 "not currently accepting applications"；Kimi 下一批仍无日期；Stripe 2027、OpenAI Economic Research Exchange 第二期、Schmidt Sciences AI at Work 2027 都还没有公告；UChicago Applied Economics Incubator 的所有征集都显示 CLOSED。筛掉的项目：Nebius PhD Fellowship（最多 $120,000，2027-01-15 截止，但只收推理优化、post-training、agentic systems 三个技术方向，且要求刚进入 PhD 第二年，含强制实习）；AIBM Graduate Research Fellowship（今天截止，只限美国高校 PhD）；IGC 征集（2027 年 1 月开放，面向发展经济学）；CAIS AI and Society Fellowship（旧金山暑期项目，收经济学者，2027 年一期还没有公告，2026 年一期是 3 月截止，先记下不入表）；Anthropic External Researcher Access（只限 AI 安全方向）。
+- 2026-12-23：**新增 1 项，共 34 项。** Viet-Jacobsen Fonden（2027-01-01 至 03-31，PhD 短期出访在某些情况下可资助）。CAISA 仍是 2027-01-10 截止，条件没变。Nebius 12-31 前交可进本月评审；官网对能否重复申请的说法前后不一。**更正**：ChatGPT for Academic Researchers 不收 PhD 学生作为申请人，适合度降为低。IHS 和 Cooperative AI 本轮已截止。Anthropic Economic Futures 仍写 "not currently accepting applications"；Kimi 下一批仍无日期；Schmidt Sciences 页面仍是 2026 年一轮；OpenAI Economic Research Exchange 没有第二期公告；Stripe 官方页面拒绝访问，搜索也没有找到 2027 年公告。筛掉或只记录的项目：Microsoft AIEI 第 4 期（需获得 PhD 满 3 年，已截止）；NBER 三个 dissertation fellowship（2027-01-20 截止，只收美国和加拿大高校的 PhD）；Niels Bohr Fondet（2027-10-01 截止，只收 2027-12-01 之后出发的行程，且优先超出 PhD 常规要求的访问）；巴黎丹麦国家公寓（2027 年入住的申请已于 2026-10-01 截止，月租 €2,500，是住处不是资助）；IZA@LISER 劳动经济学暑期学校（2027 年一期还没有公告，2026 年一期是 3 月 5 日截止）；UChicago Spatial Dynamics 征集（页面标注 2026-12-01，资格和截止日期未能核实）。
